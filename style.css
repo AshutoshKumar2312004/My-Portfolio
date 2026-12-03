@@ -1,0 +1,260 @@
+@font-face{font-family:"DM Serif Display";src:url(fonts/DMSerifDisplay.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Manrope;src:url(fonts/Manrope.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:"Bebas Neue";src:url(fonts/BebasNeue.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Inter;src:url(fonts/Inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
+/* Words sit on soft veils of the paper colour, never in boxes and never on glows. Daylight: serif, warm paper. Midnight: condensed caps, ink black. */
+:root{--paper:#eeebe3;--paperA:245,242,232;--ink:#152831;--soft:#374a52;--mark:#224e65;--rule:#15283142;--edge:clamp(20px,4.8vw,88px);--display:"DM Serif Display",Georgia,"Times New Roman",serif;--body:Manrope,Inter,"Segoe UI",system-ui,sans-serif;--track:-.053em;color-scheme:light}
+[data-look=night]{--paper:#101112;--paperA:16,17,18;--ink:#f2f1ed;--soft:#dfdfd9;--mark:#c5e2f0;--rule:#f2f1ed55;--display:"Bebas Neue","Arial Narrow","Franklin Gothic Medium",sans-serif;--body:Inter,Manrope,"Segoe UI",system-ui,sans-serif;--track:.007em;color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;background:#0b0e13;color:var(--ink);font:500 16px/1.45 var(--body);-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
+#stage{position:fixed;inset:0;width:100%;height:100%;display:block}
+button,a{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-decoration:none}
+:focus-visible{outline:2px solid var(--mark);outline-offset:5px;border-radius:4px}
+h1,h2,p,ol,ul{margin:0}h1:focus,h2:focus{outline:none}
+/* the veil */
+.contrast{position:fixed;inset:0;z-index:1;pointer-events:none;transition:opacity .5s ease;
+  background:linear-gradient(90deg,rgba(var(--paperA),.74),rgba(var(--paperA),.2) 46%,transparent 70%),linear-gradient(180deg,rgba(var(--paperA),.45),transparent 15%,transparent 82%,rgba(var(--paperA),.5))}
+[data-look=night] .contrast{background:linear-gradient(90deg,rgba(10,11,12,.72),rgba(10,11,12,.25) 42%,transparent 64%),linear-gradient(180deg,rgba(16,17,18,.55),transparent 18%,transparent 78%,rgba(16,17,18,.6))}
+[data-state=moving] .contrast{opacity:0}
+[data-state=table] .contrast,[data-state=gallery] .contrast{background:linear-gradient(180deg,rgba(var(--paperA),.62),transparent 22%,transparent 62%,rgba(var(--paperA),.82))}
+/* Chapter 3: the buildings stay clear. The top veil is only a short band behind the header (as strong as before at the header's
+   words, gone 80px down instead of at 22% of the height), and the bottom veil starts low and sits behind the heading */
+[data-state=towers] .contrast{background:linear-gradient(180deg,rgba(var(--paperA),.58),rgba(var(--paperA),.42) 40px,transparent 80px,transparent 72%,rgba(var(--paperA),.5) 86%,rgba(var(--paperA),.82))}
+/* portrait phones put the heading at the top: same top veil as the other portrait pages, and only a light one at the bottom for Skip */
+@media(orientation:portrait) and (max-width:820px){:root[data-state=towers] .contrast{background:linear-gradient(180deg,rgba(var(--paperA),.5),transparent 16%,transparent 80%,rgba(var(--paperA),.6))!important}}
+:is([data-state=room],[data-state=job],[data-state=project],[data-state=end]) .contrast{background:linear-gradient(90deg,rgba(var(--paperA),.94),rgba(var(--paperA),.8) 25%,rgba(var(--paperA),.38) 38%,transparent 58%),linear-gradient(180deg,rgba(var(--paperA),.5),transparent 18%,transparent 78%,rgba(var(--paperA),.6))}
+[data-look=night]:is([data-state=room],[data-state=job],[data-state=project],[data-state=end]) .contrast{background:linear-gradient(90deg,rgba(10,11,12,.9),rgba(10,11,12,.7) 26%,rgba(10,11,12,.3) 40%,transparent 60%),linear-gradient(180deg,rgba(16,17,18,.55),transparent 18%,transparent 78%,rgba(16,17,18,.65))}
+/* header */
+header{position:fixed;z-index:6;top:max(14px,env(safe-area-inset-top));left:max(var(--edge),env(safe-area-inset-left));right:max(var(--edge),env(safe-area-inset-right));display:flex;align-items:center;gap:10px;height:44px}
+.wordmark{font:400 clamp(18px,1.8vw,25px)/1.1 var(--display);letter-spacing:var(--track);padding:6px 0;color:var(--ink)}[data-look=night] .wordmark{letter-spacing:.05em}
+.tools{margin-left:auto;display:flex;align-items:center;gap:clamp(10px,2vw,26px)}
+.icon{width:44px;height:44px;margin-left:-10px;display:grid;place-items:center;border-radius:50%}.icon svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.text{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 2px;font-weight:680;font-size:14px;line-height:1.2;letter-spacing:.01em;text-underline-offset:5px;white-space:nowrap}.text:hover{text-decoration:underline}
+.look{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border:1px solid var(--rule);border-radius:30px;font-weight:680;font-size:13px}.look svg{width:15px;height:15px;fill:#2f8bff}.look:disabled,.look[aria-disabled=true]{opacity:.6;cursor:default}
+header .text,header .look,.wordmark,.corner,.tag{text-shadow:0 0 14px rgba(var(--paperA),.9),0 0 3px rgba(var(--paperA),.8)}
+/* text blocks */
+.copy{position:fixed;z-index:3;left:max(var(--edge),env(safe-area-inset-left));max-width:min(620px,44vw);opacity:0;transform:translateY(10px);transition:opacity .4s ease,transform .5s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+.copy.in{opacity:1;transform:none}.copy button,.copy a{pointer-events:auto}
+#opening{top:50%;translate:0 -50%;max-width:min(780px,50vw)}#story,#project,#room,#job{top:50%;translate:0 -50%}#table{top:clamp(70px,11cqh,110px)}
+#gallery,#towers{top:auto;bottom:max(28px,calc(env(safe-area-inset-bottom) + 20px));max-width:62vw}#gallery h2,#towers h2{font-size:clamp(26px,min(3vw,5.4cqh),52px)}#gallery .fine{display:none}#towers .fine{margin-top:.4em}
+#end{top:50%;translate:0 -50%;max-width:min(640px,46vw)}#project{max-width:min(520px,31vw)}#project h2{font-size:clamp(32px,min(3.6vw,6.8cqh),62px)}
+#job{max-width:min(500px,31vw)}#job h2{font-size:clamp(30px,min(3.4vw,6.6cqh),62px)}#job li{font-size:clamp(13.5px,1vw,16.5px);padding:.42em 0}#room{max-width:min(560px,40vw)}
+.kicker{display:flex;align-items:center;gap:10px;font-size:clamp(11px,.9vw,14px);font-weight:740;letter-spacing:.12em;text-transform:uppercase;color:var(--mark);margin-bottom:.9em}
+.kicker::before{content:"";flex:0 0 24px;height:1px;background:currentColor}.kicker i{display:none}
+h1,h2{font-family:var(--display);font-weight:400;text-wrap:balance;color:var(--ink);letter-spacing:var(--track)}
+h1{font-size:clamp(50px,min(7.2vw,11cqh),132px);line-height:.94}h2{font-size:clamp(36px,min(4.65vw,8.3cqh),87px);line-height:.99}
+[data-look=night] h1{font-size:clamp(58px,min(8.4vw,12.6cqh),150px);line-height:.9}[data-look=night] h2{font-size:clamp(40px,min(5.3vw,9.4cqh),98px);line-height:.92}
+em{font-style:normal;color:var(--mark)}html:not([data-look=night]) em{font-style:italic}
+.lead{font-size:clamp(17px,1.5vw,24px);line-height:1.42;font-weight:500;margin-top:.7em;max-width:35ch;color:var(--soft)}.lead small{display:block;margin-top:.55em;font-size:.72em;font-weight:700;letter-spacing:.02em;color:var(--mark)}
+.fine{font-size:clamp(14px,1.05vw,17px);font-weight:560;margin-top:.75em;color:var(--soft)}.note{font-size:12px;opacity:.85}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:10px clamp(16px,2vw,28px);margin-top:1.4em}
+.go{min-height:44px;padding:0 22px;font-weight:700;font-size:14px;letter-spacing:.01em;border-radius:30px;background:var(--ink);color:var(--paper);border:1px solid var(--ink);display:inline-flex;align-items:center;gap:9px;transition:transform .2s,background .2s,color .2s}
+.go::after{content:"→";font-weight:600}a.go::after{content:none}.go:hover{transform:translateY(-1px);background:var(--mark);border-color:var(--mark)}[data-look=night] .go:hover{background:#fff;color:#101112}.go:active{transform:none}
+.figure{display:flex;align-items:baseline;gap:8px;margin-right:6px}.figure b{font:400 clamp(44px,4.4vw,74px)/1 var(--display);color:var(--mark)}.figure span{font-weight:740;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+ol,ul{padding:0;margin-top:1.1em;list-style:none;counter-reset:s;border-top:1px solid var(--rule)}li{counter-increment:s;font-weight:560;font-size:clamp(14.5px,1.1vw,17.5px);line-height:1.4;padding:.5em 0;border-bottom:1px solid var(--rule);color:var(--soft);display:flex;gap:.8em}
+li::before{content:counter(s,decimal-leading-zero);flex:0 0 auto;color:var(--mark);font:700 .72em/2 var(--body);letter-spacing:.1em}
+.corner{position:fixed;z-index:4;right:max(var(--edge),env(safe-area-inset-right));bottom:max(34px,calc(env(safe-area-inset-bottom) + 26px));opacity:0;transition:opacity .5s .15s}.corner.in{opacity:1}
+/* hotspots */
+#marks{position:fixed;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;overflow:visible}
+#marks path{fill:rgba(255,255,255,0);stroke:rgba(255,255,255,0);stroke-width:2;pointer-events:visiblePainted;cursor:pointer;transition:fill .2s,stroke .2s,filter .2s}
+#marks path.hot{fill:rgba(255,255,255,.97);stroke:#fff;filter:drop-shadow(0 0 12px rgba(255,255,255,.9))}
+#marks path.door.hot{fill:rgba(255,255,255,.14);stroke:#fff;stroke-width:2.5;filter:drop-shadow(0 0 16px rgba(255,255,255,.95))}
+[data-look=night] #marks path.door.hot{fill:rgba(197,226,240,.12);stroke:#dff2fb;filter:drop-shadow(0 0 18px rgba(150,215,245,.95))}
+#spots{position:fixed;inset:0;z-index:3;pointer-events:none}
+.tag{position:absolute;left:0;top:0;pointer-events:auto;white-space:nowrap;min-height:44px;padding:4px 8px;font-weight:720;font-size:clamp(13px,1.1vw,18px);letter-spacing:.01em;color:var(--ink);transition:color .2s}
+.tag i{font:700 .72em/1 var(--body);letter-spacing:.12em;font-style:normal;color:var(--mark);margin-right:.6em}.tag.hot{color:var(--mark)}
+.doorTag{font-size:clamp(12px,1.05vw,17px)}
+/* Chapter 3 tags: the door tags' type (number in the accent colour, name in the body face) on one calm frosted pill; all three the same size
+   (app.js gives them the widest one's width where they fit side by side) on one line. No transform transition: app.js moves them every frame. */
+.towerTag{display:inline-flex;align-items:center;justify-content:center;gap:.6em;min-height:44px;padding:0 16px;border-radius:30px;background:rgba(var(--paperA),.86);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid var(--rule);font:720 clamp(13px,min(1.05vw,2.4cqh),16px)/1.15 var(--body);letter-spacing:.01em;color:var(--ink);text-shadow:none!important;box-shadow:0 8px 22px -14px rgba(0,0,0,.55);transition:background-color .2s,color .2s,border-color .2s}
+[data-look=night] .towerTag{background:rgba(var(--paperA),.74)}
+.towerTag i{margin:0;font-size:.72em}.towerTag.hot{background:var(--ink);border-color:var(--ink);color:var(--paper)}.towerTag.hot i{color:var(--paper)}
+.towerTag:focus-visible{border-radius:30px;outline-offset:3px}
+/* Chapter 3 outline: one at a time on hover/focus, a thin smooth line with a soft glow, no fill; its stroke fades out above the words */
+#marks path.tower{fill:rgba(255,255,255,0);stroke:var(--mark);stroke-width:1.5;stroke-linejoin:round;opacity:0;transition:opacity .25s ease}
+#marks path.tower.hot{opacity:1;filter:drop-shadow(0 0 1.5px rgba(255,255,255,.95)) drop-shadow(0 0 6px rgba(255,255,255,.6))}   /* Daylight: an accent-ink line with a soft white halo, so it reads on the pale sky and on the facades */
+[data-look=night] #marks path.tower.hot{filter:drop-shadow(0 0 7px rgba(150,215,245,.75))}
+#marks linearGradient stop{stop-color:var(--mark)}[data-look=night] #marks linearGradient stop{stop-color:#e3f4fc}   /* each path strokes its own gradient (#twLine0-2); opacities and offsets: app.js */
+#chips{position:fixed;inset:0;z-index:2;pointer-events:none}.chip svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.chip line{stroke:#fff;stroke-width:1.4;filter:drop-shadow(0 0 3px rgba(0,0,0,.8))}.chip circle{fill:#fff;stroke:var(--mark);stroke-width:2.5}
+.chip span{position:absolute;left:0;top:0;white-space:nowrap;padding:7px 14px;border-radius:30px;background:var(--paper);color:var(--ink);border:1px solid var(--rule);font-weight:700;font-size:clamp(13px,1vw,16px)}
+.chip{opacity:0;animation:pop .5s calc(.8s + var(--i)*.14s) ease-out both}@keyframes pop{from{opacity:0}to{opacity:1}}
+/* the ending */
+.mail{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;margin-top:1.1em;font-weight:680;font-size:clamp(14px,1.1vw,17px)}.mail span{user-select:all;overflow-wrap:anywhere}
+#end .row{gap:10px 22px}
+@media(min-width:821px),(orientation:landscape){#story{top:auto;bottom:max(30px,calc(env(safe-area-inset-bottom) + 22px));translate:none;max-width:none;right:max(var(--edge),env(safe-area-inset-right));display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);column-gap:5vw;align-items:end}#story h2{font-size:clamp(32px,min(3.9vw,7cqh),66px)}[data-look=night] #story h2{font-size:clamp(38px,min(4.8vw,8.8cqh),82px)}#story .lead{margin:0}#story .fine{margin-top:.5em}#story .row{margin-top:.6em}#project[data-k=water]{top:auto;bottom:max(30px,calc(env(safe-area-inset-bottom) + 22px));translate:none;max-width:none;right:max(var(--edge),env(safe-area-inset-right));display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);column-gap:5vw;align-items:end}#project[data-k=water] :is(.kicker,h2,.lead,.note){grid-column:1}#project[data-k=water] .kicker{grid-row:1}#project[data-k=water] h2{grid-row:2}#project[data-k=water] .lead{grid-row:3}#project[data-k=water] ol{grid-column:2;grid-row:1/3;margin:0}#project[data-k=water] .row{grid-column:2;grid-row:3}#project[data-k=water] .note{grid-row:4}
+  [data-state=story] .contrast{background:linear-gradient(180deg,rgba(var(--paperA),.4),transparent 16%,transparent 52%,rgba(var(--paperA),.86))}}
+@media(orientation:landscape){@container frame (max-height:430px){#project[data-k=water] .lead{display:none}#project[data-k=water]{bottom:max(22px,env(safe-area-inset-bottom))}}}
+#ai{position:fixed;z-index:5;right:max(var(--edge),env(safe-area-inset-right));bottom:max(9px,env(safe-area-inset-bottom));font-size:10px;font-weight:600;letter-spacing:.025em;color:rgba(255,255,255,.78);text-shadow:0 0 4px rgba(0,0,0,.85),0 0 2px rgba(0,0,0,.9)}
+#turn{display:none;position:fixed;z-index:4;left:20px;right:20px;bottom:max(30px,calc(env(safe-area-inset-bottom) + 24px));text-align:center;font-size:12px;font-weight:700;color:#fff;text-shadow:0 0 6px #000,0 0 14px #000}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+dialog{border:1px solid var(--rule);border-radius:12px;width:min(calc(100vw - 32px),480px);padding:clamp(22px,4vw,38px);color:var(--ink);background:var(--paper)}
+dialog::backdrop{background:#0f1b20a6;backdrop-filter:blur(4px)}dialog h2{font-size:clamp(34px,5vw,56px)!important;padding-right:34px}dialog .close{position:absolute;right:14px;top:12px;margin:0}dialog .fine{color:inherit;opacity:.85}
+@media(max-width:1000px) and (orientation:landscape){.copy{max-width:47vw}#job{max-width:42vw}}
+/* height tiers are measured on the frame between the cinematic bars (container "frame"), not on the window */
+@media(orientation:landscape){@container frame (max-height:624px){#job{top:max(70px,calc(env(safe-area-inset-top) + 62px));translate:none}#job .lead{display:none}#job .kicker{margin-bottom:.6em}#job ul{margin-top:.7em}#job li{padding:.3em 0}#job .row{margin-top:1em}}}
+@media(orientation:landscape) and (max-height:520px){dialog .fine{font-size:13px;margin-top:.45em}dialog .row{margin-top:.8em}dialog :is(.go,.text){font-size:13px}dialog .go{padding:0 16px}}   /* the contact dialog sits outside the frame: it keeps the phone sizes by window height */
+@media(orientation:landscape){@container frame (max-height:430px){header{top:max(6px,env(safe-area-inset-top))}h1{font-size:clamp(30px,11cqh,50px)}h2{font-size:clamp(24px,8.6cqh,40px)}[data-look=night] h1{font-size:clamp(36px,12.6cqh,60px)}[data-look=night] h2{font-size:clamp(30px,10.5cqh,48px)}.lead{font-size:14.5px;margin-top:.45em}.fine{font-size:13px;margin-top:.45em}.row{margin-top:.8em}.go{min-height:40px;padding:0 16px;font-size:13px}ol,ul{margin-top:.4em}li{font-size:12.5px;padding:.2em 0}.kicker{margin-bottom:.4em;font-size:11px}#table{top:48px}#gallery,#towers{bottom:max(10px,env(safe-area-inset-bottom))}#gallery .kicker,#towers .kicker,#towers .fine{display:none}.figure b{font-size:34px}.doorTag{font-size:12px}.note{display:none}#project .lead,#job .lead{display:none}#project .text{font-size:13px}#project .row{gap:4px 10px;margin-top:.5em}#story .lead{font-size:13px}#story .fine{margin-top:.2em;font-size:12px}#story .row{margin-top:.3em}#project{max-width:min(520px,35vw)}#job li:nth-child(n+4){display:none}.corner{bottom:max(26px,env(safe-area-inset-bottom))}.chip span{font-size:12px;padding:5px 10px}#end .lead{display:none}}}
+@media(orientation:portrait) and (max-width:820px){.copy{right:var(--edge);max-width:none}#project,#end,#job,#opening{max-width:none}#chips{display:none}#gallery,#towers{top:max(70px,11cqh);bottom:auto;max-width:none}#gallery h2,#towers h2{font-size:clamp(28px,7.6vw,42px)}#opening{top:auto;bottom:max(110px,14cqh);translate:none}#story,#project,#room,#job,#end{top:auto;bottom:max(56px,8cqh);translate:none}#turn{display:block}:is([data-state=end],[data-state=project],[data-state=room],[data-state=story],[data-state=job],[data-state=gallery],[data-state=table],[data-state=towers]) #turn{display:none}.doorTag{font-size:11px;line-height:1.15;white-space:normal;width:19.4vw;text-align:center;padding:4px 0;min-height:48px}.doorTag i{display:block;margin:0}.towerTag{font-size:18px}h1{font-size:clamp(42px,12vw,64px)}h2{font-size:clamp(32px,9vw,48px)}.chip span{font-size:12px;padding:5px 10px}.corner{bottom:max(40px,calc(env(safe-area-inset-bottom) + 34px))}.tools .text{font-size:13px}.wordmark{white-space:nowrap;font-size:19px}.tools{gap:12px}.look{padding:0 12px;min-height:38px}#job li{font-size:13.5px;padding:.3em 0}#job .lead{display:none}
+  .contrast,[data-look=night] .contrast{background:linear-gradient(180deg,rgba(var(--paperA),.5),transparent 16%,transparent 42%,rgba(var(--paperA),.9) 72%)!important}}
+@media(prefers-reduced-motion:reduce){.copy,.corner,.chip,.contrast{transition:none!important;animation:none!important;opacity:1;transform:none}}
+
+/* v9 UI audit: proposed fixes, to be appended at the END of portfolio-v9/style.css (later rules win).
+   Tested by injecting this sheet into the running page (no file was edited) at 1422x613, 844x390 and 667x375, Daylight and Midnight. */
+
+/* one control system: every button/link is a 44px target with one label size and weight per breakpoint */
+.go,.text,.look{min-height:44px;font-size:14px;font-weight:700;letter-spacing:.01em;line-height:1.2}
+.text{min-width:44px;justify-content:center}                       /* Skip was 33.7px wide, Copy 39.6px */
+.look{min-width:118px;justify-content:center;transition:border-color .2s,background-color .2s}  /* label swap no longer shifts Contact by 3-5px */
+.look:hover:not(:disabled):not([aria-disabled=true]){border-color:var(--ink)}
+.icon{transition:background-color .2s}.icon:hover{background:rgba(var(--paperA),.45)}
+.wordmark{display:inline-flex;align-items:center;min-height:44px;padding:0}   /* was 31.8-39.5px tall */
+.go{transition:transform .2s,background-color .2s,border-color .2s,color .2s}
+[data-look=night] .go:hover{border-color:#fff}                      /* hover border stayed #c5e2f0 round a white pill */
+.row,#end .row{gap:10px clamp(16px,2vw,24px)}                       /* one gap for every row (was 2vw up to 28px, 22px on the end card) */
+#ai,#turn{pointer-events:none}                                      /* #turn covered the bottom 3.4px of Skip in portrait; #ai (z 5) sits above the copy */
+@media(hover:none){.text:hover{text-decoration:none}.go:hover{transform:none;background:var(--ink);border-color:var(--ink);color:var(--paper)}}
+
+@media(orientation:landscape){@container frame (max-height:430px){
+  .go,.text,.look{font-size:13px}                                   /* was .go 13px beside .text 14px */
+  .go{min-height:44px;padding:0 16px}                               /* was 40px */
+  #project .row{gap:4px 16px}
+  #project{max-width:min(520px,40vw)}                               /* IR page: Next phase + See other project on one line at 667px (was 35vw, wrapped) */
+  #room{max-width:min(560px,56vw)}                                  /* room row fits on one line except the Full Stack room at 667px */
+  #table{top:60px;max-width:22vw}                                   /* clears the 44px wordmark box; "On my / workbench." on two lines so it stays left of the IR board inside the cinematic bars */
+  /* end card inside the cinematic bars: wider column, headline scaled to the width, so it clears the header in both looks */
+  #end{max-width:min(640px,62vw)}
+  #end h2{font-size:min(4.2vw,40px)}
+  #end .mail{margin-block:8px 4px}
+  #end .row{row-gap:2px}
+  [data-state=table] #ai{right:auto;left:max(var(--edge),env(safe-area-inset-left))}   /* the Water Level label sits bottom right here */
+  /* inside the bars the copy has ~82% of the screen height, so blocks are sized to the frame, not the screen */
+  #opening{max-width:min(780px,62vw);top:auto;bottom:max(18px,env(safe-area-inset-bottom));translate:none}
+  #opening .kicker{display:none}                                    /* the header already carries the name */
+  h1{font-size:clamp(26px,min(5.2vw,9cqh),42px)}
+  [data-look=night] h1{font-size:clamp(30px,min(5.6vw,10cqh),48px)}
+  #job{top:max(62px,calc(env(safe-area-inset-top) + 56px));max-width:min(640px,72vw)}   /* Next building + Back on one line at 667px; the title on one line */
+  #project,#room,#end{top:calc(50% + 22px)}                         /* centred in the space under the 44px header, not in the whole frame */
+  #room{max-width:min(560px,66vw)}                                  /* Full Stack (Midnight): title and both buttons on one line each, so it clears the header */
+  #gallery,#towers{bottom:max(20px,env(safe-area-inset-bottom))}    /* italic descenders stay off the bottom bar */
+  #job h2{font-size:min(3.9vw,34px)}
+  #job .row{margin-top:.6em}
+}}
+@media(orientation:landscape){@container frame (min-height:431px) and (max-height:759px) and (max-width:1200px){
+  #job{max-width:min(500px,45vw)}                                   /* iPad / small laptop: the bars leave a frame under 760px, so the facts get two lines each, not three */
+}}
+@media(orientation:landscape){@container frame (min-height:625px) and (max-height:759px) and (max-width:1200px){#job{top:calc(50% + 22px)}}}   /* centred there; lower frames keep the page right under the header */
+@media(orientation:landscape){@container frame (max-height:430px) and (max-width:760px){
+  #job li:nth-child(n+3){display:none}                               /* two facts on the smallest phones; all three from 760px wide */
+}}
+@media(orientation:landscape){@container frame (max-height:430px) and (max-width:760px){
+  /* narrow phones: a deliberate two-line group instead of one lone wrapped link */
+  #end .row>:nth-child(-n+2){order:1}
+  #end .row::after{content:"";flex-basis:100%;order:2}
+  #end .row>:nth-child(n+3){order:3}
+}}
+@media(orientation:portrait) and (max-width:820px){.look{min-height:44px;padding:0 12px;min-width:0}}
+
+/* theme switch icon: a liquid drop in the ink colour */
+.look svg{fill:currentColor;width:14px;height:14px}
+
+/* a film waiting for data: stage.js sets html[data-wait] after 0.7 s without progress (and gives up after 6 s).
+   A small ring turns beside Skip (Skip then goes straight to the resting picture); in the tour it turns round the progress head. */
+#skip::before{content:none}
+[data-wait] #skip::before{content:"";flex:none;width:11px;height:11px;border-radius:50%;border:1.6px solid currentColor;border-right-color:transparent;opacity:.85;animation:waitSpin .8s linear infinite}
+[data-wait] .tourHead::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:1.5px solid var(--ink);border-right-color:transparent;animation:waitSpin .8s linear infinite}
+@keyframes waitSpin{to{transform:rotate(1turn)}}
+@media(prefers-reduced-motion:reduce){[data-wait] #skip::before,[data-wait] .tourHead::after{animation-duration:2.4s}}
+
+
+/* ===== cinematic frame: equal solid-black bars above and below (about 2 cm each, smaller on short screens so controls stay usable).
+   Everything that is the experience lives in #frame; its transform makes every fixed child lay out inside the frame. ===== */
+:root{--bar:min(2cm,9vh)}
+@supports (height:1svh){:root{--bar:min(2cm,9svh)}}
+@supports (height:round(9svh,1px)){:root{--bar:round(min(2cm,9svh),1px)}}   /* whole pixels, so the top and bottom bars can never differ by a sub-pixel */
+:root{--fh:calc(100vh - 2 * var(--bar))}
+@supports (height:1svh){:root{--fh:calc(100svh - 2 * var(--bar))}}         /* the frame's height */
+/* Workbench heading: "On my / workbench." on two lines, its widest word ending ~12px before the IR board.
+   The board's left edge is 21.3% of the footage width; the footage covers the frame by width (wide frames: 21.3vw)
+   or by height (narrower frames: 50vw - 0.51 x frame height). */
+@media(orientation:landscape){
+  #table h2{max-width:5.4em;font-size:max(22px,min(3.1vw,clamp(36px,min(4.65vw,8.3cqh),87px),calc((50vw - .51 * 100cqh - max(var(--edge),env(safe-area-inset-left,0px)) - 12px) / 4.9)))}
+}
+html,body{background:#000}
+/* the frame is a size container: every height rule and cqh unit inside it measures the picture between the bars, not the window */
+#frame{position:fixed;left:0;right:0;top:var(--bar);bottom:var(--bar);overflow:hidden;transform:translateZ(0);background:#0b0e13;container:frame/size}
+#turn{display:none!important}
+/* phones held upright: one calm message; the site waits underneath exactly where it was */
+#rotate{position:fixed;inset:0;z-index:100;display:none;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;background:#000;color:#fff;text-align:center;font:600 18px/1.35 Manrope,Inter,"Segoe UI",system-ui,sans-serif;letter-spacing:.01em}
+#rotate svg{width:84px;height:84px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#rotate .ph{opacity:.4}
+html.portrait-lock #rotate{display:flex}
+html.portrait-lock #frame{visibility:hidden}
+
+/* ===== v10 fit inside the bars: the copy is sized by the frame (cqh), so no screen runs under the header or the bottom bar.
+   Body type takes the smaller of the width and the frame-height scale (unchanged on 16:9 screens, smaller on short wide frames). ===== */
+@container frame (min-height:431px){   /* phone frames keep their own fixed sizes (rules above) */
+  .lead{font-size:clamp(17px,min(1.5vw,2.9cqh),24px)}
+  li{font-size:clamp(14.5px,min(1.1vw,2.15cqh),17.5px)}
+  #job li{font-size:clamp(13.5px,min(1vw,1.95cqh),16.5px)}
+  .fine:not(.note){font-size:clamp(14px,min(1.05vw,2.05cqh),17px)}
+}
+@media(orientation:landscape){
+  /* the centred pages are centred in the space under the 44px header, not in the whole frame */
+  #project,#room,#end{top:calc(50% + 24px)}
+  @container frame (min-height:625px){#job{top:calc(50% + 24px)}}   /* lower frames put the job page right under the header (rules above) */
+  /* short frames on wide windows (e.g. 1422x567 -> a 465px frame): a slightly wider job column, so the title takes one line and the facts at most two */
+  @container frame (min-height:431px) and (max-height:624px) and (min-width:1201px){
+    #job{max-width:min(560px,36vw)}                                  /* stays on the strong part of the left veil */
+    #job h2{font-size:clamp(24px,min(2.19vw,6.2cqh),34px)}            /* the longest title (16.2em) on one line in that column */
+  }
+  @container frame (min-height:431px) and (max-height:624px) and (max-width:1200px){
+    #job h2{font-size:clamp(24px,min(2.74vw,6.2cqh),30.5px)}         /* same, in the min(500px,45vw) column */
+  }
+  @container frame (min-height:431px) and (max-height:560px){
+    #project li{padding:.36em 0}#project ol{margin-top:.8em}#project .row{margin-top:1em}
+    #job .kicker{margin-bottom:.45em}#job ul{margin-top:.5em}#job li{padding:.24em 0}#job .row{margin-top:.75em}
+  }
+  @container frame (max-height:430px){
+    #project,#room,#end{top:calc(50% + 22px)}
+    #job{top:max(56px,calc(env(safe-area-inset-top) + 50px))}#job li{padding:.2em 0}   /* phones: the facts start 6px under the 44px header row */
+  }
+  @container frame (max-height:430px) and (max-width:760px){
+    #project{max-width:min(520px,46vw)}                               /* 640x360: Next phase + See other project on one line, the steps on fewer lines */
+    #project h2{font-size:clamp(22px,8cqh,32px)}
+  }
+}
+/* Chapter 3 words: kicker, a two-line heading (the second sentence on its own line) and the hint, kept in the lower-left corner,
+   left of the middle building (its foot starts at ~37% of the footage width), on the bottom veil */
+@media(orientation:landscape){
+  #towers{max-width:max(240px,calc(36cqw - var(--edge) - 8px))}
+  #towers h2{font-size:clamp(22px,min(2.6cqw,5.4cqh),46px);text-wrap:wrap}
+  #towers h2 em{display:block}
+  #towers .kicker{margin-bottom:.6em}
+  @container frame (max-height:520px){#towers .kicker{display:none}}
+  [data-look=night] #towers h2{font-size:clamp(24px,min(2.9cqw,5.6cqh),50px)}
+  @container frame (max-height:430px){.towerTag{padding:0 12px;font-size:12.5px}}
+}
+@media(prefers-reduced-motion:reduce){#marks path.tower,.towerTag{transition:none!important}}
+
+/* ===== 3 Dec: neat buildings page and water project on wide frames ===== */
+/* Buildings page: the words and Skip sit on the same frosted card as the building tags, so they read cleanly over the busy facades */
+#towers::before{content:"";position:absolute;z-index:-1;inset:-14px -20px -14px -20px;border-radius:20px;background:rgba(var(--paperA),.8);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid var(--rule);box-shadow:0 10px 26px -16px rgba(0,0,0,.55)}
+[data-look=night] #towers::before{background:rgba(var(--paperA),.7)}
+#twFinish{min-height:44px;padding:0 18px;border-radius:30px;background:rgba(var(--paperA),.8);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid var(--rule);text-shadow:none}
+[data-look=night] #twFinish{background:rgba(var(--paperA),.7)}
+/* Water project on wide, not-short frames: one column on the left (words, steps, buttons) so nothing sits on the board in the middle */
+@media(orientation:landscape){@container frame (min-aspect-ratio:2/1){
+  #project[data-k=water]{display:block;right:auto;max-width:min(470px,34cqw)}
+  #project[data-k=water] ol{margin-top:.9em}
+  #project[data-k=water] .row{margin-top:1em}
+}}
+@media(orientation:landscape){@container frame (min-aspect-ratio:2/1) and (max-height:315px){
+  #project[data-k=water] #pTools{display:none}
+  #project[data-k=water] li{padding:.12em 0}
+  #project[data-k=water] ol{margin-top:.5em}
+  #project[data-k=water] .row{margin-top:.6em}
+}}
+/* Buildings page: the words and Skip now sit on frosted cards, so the pale wash over the buildings is reduced to a light band under the header */
+[data-state=towers] .contrast{background:linear-gradient(180deg,rgba(var(--paperA),.46),rgba(var(--paperA),.22) 40px,transparent 84px)}

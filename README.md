@@ -2,30 +2,33 @@
 
 **Live site → [ashutoshkumar2312004.github.io/My-Portfolio](https://ashutoshkumar2312004.github.io/My-Portfolio/)**
 
-A cinematic, scroll-driven walk through one career: from Business Analyst to Business Development. Scroll it like a film.
+An interactive film through one career, from Business Analyst to Business Developer. Click through it scene by scene, or press **Full tour** to watch it all.
 
-## The walk
+## The journey
 
-1. **College:** B.E. Electronics & Communication, PERI Institute of Technology, Chennai (2021–2025).
-2. **Courses:** five courses, from code to circuits to the full web stack.
-3. **Internship:** Web Development Intern, MX Omega Technologies (Jul–Sep 2024).
-4. **Full-time:** Business Analyst, Shreyas Tech Solutions, B2B travel SaaS (Jul 2025–Jun 2026).
-5. **FarmwiseAI:** Business Development, Geospatial AI & AgriTech (from Sep 2026); Business Development Executive from 4 Dec 2026.
-6. **Contact:** email, LinkedIn and résumé.
+1. **Opening:** above the clouds, then down to the workbench.
+2. **College:** B.E. Electronics & Communication Engineering, PERI Institute of Technology, Chennai (2021–2025). Two board projects: an IR Security Alarm and a Water Level Indicator.
+3. **Courses:** five doors — Learning Altium, Soldering for Electronics, Python Core, Full Stack Web Development and Web Technologies.
+4. **Work:** three buildings.
+   - Web Development Intern, MX Techies (MX Omega Technologies Pvt Ltd), Jul–Sep 2024.
+   - Business Analyst, Shreyas Tech Solutions, Jul 2025–Jun 2026.
+   - Business Development Intern, FarmwiseAI, from Sep 2026; Business Development Executive from 4 Dec 2026.
+5. **Contact:** email, LinkedIn and résumé.
 
-Two looks: **Crimson & Gold** and **Emerald Fog**. The toggle relights the same moment of the walk.
+There are two looks, **Daylight** and **Midnight**. The switch turns the same moment of the film from one look to the other with a liquid transition. On a phone, the site asks to be turned to landscape.
 
 ## How it's built
 
-- One continuous walk of 1,124 frames at 24 fps, stored as JPEG sprite sheets (`frames/c` and `frames/e`, 6 frames per sheet).
-- Plain HTML, CSS and JavaScript in a single `index.html`, with no framework and no build step.
-- Sheets are decoded around the current moment with `createImageBitmap`, drawn on a canvas, and blended between neighbouring frames so motion stays smooth at any refresh rate.
-- A gliding wheel scroll, chapter navigation, and a frame-matched relight between the two looks.
-- Deployed to GitHub Pages by GitHub Actions on every push to `main`.
+- Plain HTML, CSS and JavaScript with no framework and no build step.
+- A small WebGL engine (`stage.js`) plays each shot in both looks in step, so the look can change mid-film.
+- Films are 60 fps H.264 at 1080p and 720p. The size is chosen to suit the device.
+- The layout lives inside a cinematic frame with equal black bars and adapts to the frame's height.
+- A separate full-tour player (`tour.js`) has chapters, a seek bar and keyboard keys.
+- GitHub Actions deploys the site to GitHub Pages on every push to `main`.
 
-The scenes are AI-generated (the page says so in its corner); the words and the facts are mine.
+The scenes are AI-generated (the page says so in its corner). The words and the facts are mine.
 
-The previous version of this portfolio is kept on the [`old-portfolio`](https://github.com/AshutoshKumar2312004/My-Portfolio/tree/old-portfolio) branch.
+Earlier versions of this portfolio are kept on the [`v6-golden-line`](https://github.com/AshutoshKumar2312004/My-Portfolio/tree/v6-golden-line) and [`old-portfolio`](https://github.com/AshutoshKumar2312004/My-Portfolio/tree/old-portfolio) branches.
 
 ## Contact
 
